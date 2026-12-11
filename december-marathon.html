@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Explore The Speaking Books December Marathon offers.">
+  <title>December Marathon | The Speaking Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f4ed;
+      --ink: #302820;
+      --muted: #766b5e;
+      --brown: #76583e;
+      --line: #e6dfd3;
+      --white: #fffefa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+    a { color: inherit; }
+    .announcement {
+      padding: 10px 16px;
+      background: #302820;
+      color: #f7f4ed;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.45px;
+    }
+    .site-header {
+      min-height: 86px;
+      padding: 17px max(5vw, 22px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247,244,237,.96);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+    .brand img { width: 45px; height: 45px; object-fit: contain; }
+    .brand strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .brand small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1.15px;
+    }
+    .header-link {
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .page-wrap { width: min(1120px, 90%); margin: 0 auto; }
+    .breadcrumb {
+      padding: 27px 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .breadcrumb a { text-decoration: none; }
+    .breadcrumb span { margin: 0 9px; color: #b4a999; }
+    .intro { max-width: 760px; margin: 18px auto 36px; text-align: center; }
+    .eyebrow {
+      color: var(--brown);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1, h2 { font-family: "Playfair Display", serif; font-weight: 500; }
+    h1 { margin: 12px 0 13px; font-size: clamp(38px, 6vw, 62px); line-height: 1.08; }
+    .intro p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .slider-shell {
+      position: relative;
+      margin: 0 auto 70px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--white);
+      box-shadow: 0 16px 45px rgba(60,45,28,.07);
+    }
+    .slides { position: relative; overflow: hidden; background: #eee8dc; }
+    .slide { display: none; width: 100%; }
+    .slide.active { display: block; animation: fadeIn .45s ease; }
+    .slide a { display: block; line-height: 0; cursor: pointer; }
+    .slide img {
+      display: block;
+      width: 100%;
+      max-height: 690px;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #eee8dc;
+    }
+    .slide img.portrait { aspect-ratio: 3 / 4; max-height: 760px; }
+    @keyframes fadeIn { from { opacity: .45; } to { opacity: 1; } }
+    .slider-arrow {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 43px;
+      height: 43px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 50%;
+      background: rgba(48,40,32,.78);
+      color: white;
+      font-size: 27px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .slider-arrow:hover { background: var(--brown); }
+    .slider-arrow.prev { left: 25px; }
+    .slider-arrow.next { right: 25px; }
+    .slider-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 17px 8px 5px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #d4cabc;
+      cursor: pointer;
+    }
+    .dot.active { width: 23px; border-radius: 8px; background: var(--brown); }
+    .hint { margin: -45px 0 65px; color: var(--muted); text-align: center; font-size: 11px; }
+    .footer {
+      padding: 38px 20px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .footer h3 { margin: 0 0 8px; font-family: "Playfair Display", serif; font-size: 22px; font-weight: 500; }
+    .footer p { margin: 0 0 14px; color: var(--muted); font-size: 11px; letter-spacing: .7px; }
+    .footer a { color: var(--brown); font-size: 12px; text-decoration: none; }
+    @media (max-width: 600px) {
+      .site-header { min-height: 72px; padding: 13px 5%; }
+      .brand img { width: 37px; height: 37px; }
+      .brand strong { font-size: 17px; }
+      .brand small { max-width: 190px; font-size: 7px; }
+      .header-link { font-size: 11px; white-space: nowrap; }
+      .page-wrap { width: 92%; }
+      .breadcrumb { padding-top: 20px; }
+      .intro { margin: 17px auto 26px; }
+      .intro p { font-size: 13px; }
+      .slider-shell { padding: 7px; margin-bottom: 60px; }
+      .slide img { aspect-ratio: 3 / 4; max-height: 75vh; }
+      .slider-arrow { width: 36px; height: 36px; font-size: 23px; }
+      .slider-arrow.prev { left: 13px; }
+      .slider-arrow.next { right: 13px; }
+      .hint { margin-top: -40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A LITTLE MORE WISDOM, A LITTLE MORE WONDER · FREE SHIPPING ON SELECTED OFFERS</div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="The Speaking Books home">
+      <img src="logo.webp" alt="The Speaking Books logo" onerror="this.style.display='none'">
+      <span>
+        <strong>The Speaking Books</strong>
+        <small>SWORD OF KNOWLEDGE · REVIVING ORIGINAL LOVE</small>
+      </span>
+    </a>
+    <a class="header-link" href="index.html#shop">← Back to Bookshop</a>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>/</span>December Marathon
+    </nav>
+
+    <section class="intro">
+      <div class="eyebrow">The Speaking Books presents</div>
+      <h1>December Marathon</h1>
+      <p>Celebrate Gita Jayanti with our special December Marathon offers! Explore our spiritual book collection and enjoy exclusive discounts on selected titles.</p>
+    </section>
+
+    <section class="slider-shell" aria-label="December Marathon posters">
+      <div class="slides" id="slides"></div>
+      <button class="slider-arrow prev" id="previous" type="button" aria-label="Previous poster">‹</button>
+      <button class="slider-arrow next" id="next" type="button" aria-label="Next poster">›</button>
+      <div class="slider-bottom" id="dots" aria-label="Choose a poster"></div>
+    </section>
+    <p class="hint">Select a poster to explore its offer.</p>
+  </main>
+
+  <footer class="footer">
+    <h3>The Speaking Books</h3>
+    <p>Sword of Knowledge | Reviving Original Love</p>
+    <a href="index.html#shop">Return to Bookshop ↗</a>
+  </footer>
+
+  <script>
+    /*
+      ADD YOUR POSTERS HERE:
+      1. Put poster image files inside an "assets" folder.
+      2. Replace the sample image paths below with your exact file names.
+      3. Set each link to the page that poster should open.
+      4. Use portrait: true for portrait posters (e.g. 3:4); otherwise omit it.
+    */
+    const posters = [
+      { image: "assets/SBPoster1.jpeg", link: "product.html?id=1", alt: "December Marathon offer poster", portrait: true },
+      { image: "assets/SBPoster2.jpeg", link: "product.html", alt: "December Marathon book offer poster", portrait: true },
+      { image: "assets/SBeng1.avif", link: "index.html#shop", alt: "December Marathon collection poster", portrait: true }
+    ];
+
+    const slides = document.getElementById("slides");
+    const dots = document.getElementById("dots");
+    let current = 0;
+
+    posters.forEach((poster, index) => {
+      const slide = document.createElement("div");
+      slide.className = "slide" + (index === 0 ? " active" : "");
+
+      const link = document.createElement("a");
+      link.href = poster.link;
+      link.setAttribute("aria-label", "Open " + poster.alt);
+
+      const img = document.createElement("img");
+      img.src = poster.image;
+      img.alt = poster.alt;
+      img.loading = index === 0 ? "eager" : "lazy";
+      if (poster.portrait) img.classList.add("portrait");
+      img.onerror = () => {
+        img.alt = "Poster image not found. Check the image path in the posters list.";
+        img.style.minHeight = "280px";
+      };
+
+      link.appendChild(img);
+      slide.appendChild(link);
+      slides.appendChild(slide);
+
+      const dot = document.createElement("button");
+      dot.className = "dot" + (index === 0 ? " active" : "");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Show poster " + (index + 1));
+      dot.addEventListener("click", () => showSlide(index));
+      dots.appendChild(dot);
+    });
+
+    function showSlide(index) {
+      const slideItems = slides.querySelectorAll(".slide");
+      const dotItems = dots.querySelectorAll(".dot");
+      current = (index + posters.length) % posters.length;
+      slideItems.forEach((slide, i) => slide.classList.toggle("active", i === current));
+      dotItems.forEach((dot, i) => dot.classList.toggle("active", i === current));
+    }
+
+    document.getElementById("previous").addEventListener("click", () => showSlide(current - 1));
+    document.getElementById("next").addEventListener("click", () => showSlide(current + 1));
+
+    // Optional automatic sliding. Change 5000 to your preferred interval in milliseconds.
+    let autoSlide = setInterval(() => showSlide(current + 1), 5000);
+    document.querySelector(".slider-shell").addEventListener("mouseenter", () => clearInterval(autoSlide));
+    document.querySelector(".slider-shell").addEventListener("mouseleave", () => {
+      clearInterval(autoSlide);
+      autoSlide = setInterval(() => showSlide(current + 1), 5000);
+    });
+  </script>
+</body>
+</html>

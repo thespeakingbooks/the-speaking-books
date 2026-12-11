@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Explore book details, photographs and editions at The Speaking Books.">
+  <title>Book Details | The Speaking Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="product.css">
+</head>
+<body>
+  <div class="announcement">A LITTLE MORE WISDOM, A LITTLE MORE WONDER · FREE SHIPPING ON SELECTED OFFERS</div>
+
+  <header class="product-header">
+    <a href="index.html#home" class="brand" aria-label="The Speaking Books home">
+      <img src="logo.webp" alt="The Speaking Books logo" onerror="this.style.display='none'">
+      <span>
+        <strong>The Speaking Books</strong>
+        <small>SWORD OF KNOWLEDGE · REVIVING ORIGINAL LOVE</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a href="index.html#shop" class="back-link">← Back to Bookshop</a>
+      <a href="index.html#shop" class="bag-link">Continue shopping</a>
+    </div>
+  </header>
+
+  <main class="details-container" id="detailsContainer">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>/</span>
+      <a href="index.html#shop">Shop Books</a><span>/</span>
+      <span id="breadcrumbTitle">Book details</span>
+    </nav>
+
+    <section class="details-layout">
+      <div class="gallery">
+        <div class="main-image" id="mainImageFrame">
+          <button class="gallery-arrow prev" id="prevImage" type="button" aria-label="Previous image">‹</button>
+          <img id="mainImage" alt="Book photograph">
+          <div class="image-placeholder" id="imagePlaceholder">
+            <span class="placeholder-kicker">THE SPEAKING BOOKS</span>
+            <strong id="placeholderTitle">Book photographs coming soon</strong>
+            <small>Add your actual product photographs in products.js.</small>
+          </div>
+          <button class="gallery-arrow next" id="nextImage" type="button" aria-label="Next image">›</button>
+          <span class="image-counter" id="imageCounter"></span>
+        </div>
+        <div class="thumbnail-list" id="thumbnails" aria-label="Product image thumbnails"></div>
+      </div>
+
+      <div class="book-details">
+        <div class="eyebrow" id="category"></div>
+        <h1 id="title"></h1>
+        <p class="author" id="author"></p>
+
+        <div class="price-line">
+          <strong id="price"></strong>
+          <del id="oldPrice"></del>
+        </div>
+        <p class="tax-note">Please confirm current availability and delivery details before ordering.</p>
+
+        <div class="purchase-actions">
+          <button class="button" id="addButton" type="button">Add to Bag +</button>
+          <button class="button secondary" id="enquireButton" type="button">Enquire on WhatsApp</button>
+        </div>
+        <p class="added-message" id="addedMessage" role="status" aria-live="polite"></p>
+
+        <div class="book-meta">
+          <div><span>Publisher</span><strong id="publisher"></strong></div>
+          <div><span>Language</span><strong id="language"></strong></div>
+          <div><span>Format</span><strong id="format"></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="description-section">
+      <div class="eyebrow">Discover the book</div>
+      <h2>About this book</h2>
+      <p id="longDescription"></p>
+      <div class="highlights" id="highlightsSection" hidden>
+        <h3>Highlights</h3>
+        <ul id="highlights"></ul>
+      </div>
+    </section>
+
+    <section class="more-images-section" id="moreImagesSection" hidden>
+      <div class="eyebrow">A closer look</div>
+      <h2>Explore the collection</h2>
+      <p>View the cover, spine, back cover and inside pages.</p>
+      <div class="image-gallery" id="imageGallery"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <h3>The Speaking Books</h3>
+    <p>Sword of Knowledge | Reviving Original Love</p>
+    <a href="index.html#shop">Return to Bookshop ↗</a>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>

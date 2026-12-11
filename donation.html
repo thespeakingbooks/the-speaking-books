@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ed">
+
+  <title>Support a Cause | The Speaking Books</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #f7f4ed;
+      --cream: #fffdf8;
+      --ink: #26251f;
+      --muted: #777367;
+      --gold: #8b6b3f;
+      --line: #e7e0d3;
+      --dark: #292820;
+      --green: #53684e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .announcement {
+      background: var(--dark);
+      color: #f9f4e8;
+      text-align: center;
+      padding: 10px;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .site-header {
+      background: rgba(247,244,237,.96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1240px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand img {
+      height: 54px;
+      width: 54px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 9px;
+      letter-spacing: .07em;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .donation-hero {
+      max-width: 1000px;
+      margin: auto;
+      padding: 85px 24px 55px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    .donation-hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.1;
+      margin: 18px 0;
+    }
+
+    .donation-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .donation-section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 24px 75px;
+    }
+
+    .donation-panel {
+      background: #e8e0d1;
+      padding: 50px 35px;
+      text-align: center;
+    }
+
+    .donation-panel h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin: 12px 0;
+    }
+
+    .donation-panel p {
+      max-width: 650px;
+      margin: 12px auto;
+      color: #655f52;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 35px auto;
+      max-width: 750px;
+    }
+
+    .amount-card {
+      background: var(--cream);
+      border: 1px solid #d9cdb9;
+      padding: 28px 15px;
+    }
+
+    .amount-card h3 {
+      font-size: 34px;
+      color: var(--gold);
+      margin: 0 0 10px;
+    }
+
+    .amount-card p {
+      font-size: 11px;
+      margin: 0;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 24px;
+      background: var(--dark);
+      color: white;
+      border: 1px solid var(--dark);
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .custom-donation {
+      max-width: 500px;
+      margin: 35px auto 0;
+    }
+
+    .custom-donation input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      margin-bottom: 14px;
+      font: inherit;
+    }
+
+    .message-section {
+      max-width: 800px;
+      margin: auto;
+      padding: 65px 24px;
+      text-align: center;
+    }
+
+    .message-section h2 {
+      font-size: 36px;
+    }
+
+    .message-section p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #f9f4e8;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 650px) {
+      .nav {
+        padding: 12px 15px;
+      }
+
+      .brand img {
+        height: 43px;
+        width: 43px;
+      }
+
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .brand-tag {
+        font-size: 7px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .donation-hero {
+        padding: 60px 20px 35px;
+      }
+
+      .donation-section {
+        padding: 20px 14px 50px;
+      }
+
+      .donation-panel {
+        padding: 35px 18px;
+      }
+
+      .amount-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .message-section h2 {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    SWORD OF KNOWLEDGE · REVIVING ORIGINAL LOVE
+  </div>
+
+  <header class="site-header">
+    <nav class="nav">
+
+      <a class="brand" href="index.html">
+        <img src="logo.webp" alt="The Speaking Books">
+
+        <span>
+          <span class="brand-name">The Speaking Books</span>
+          <span class="brand-tag">
+            SWORD OF KNOWLEDGE · REVIVING ORIGINAL LOVE
+          </span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#offers">Latest Offers</a>
+        <a href="index.html#shop">Shop Books</a>
+        <a href="index.html#our-story">Our Story</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="donation-hero">
+      <div class="eyebrow">A meaningful contribution</div>
+
+      <h1>Support the Distribution of Spiritual Literature</h1>
+
+      <p>
+        A book can transform the way someone sees life.
+        Your contribution can help make timeless spiritual
+        knowledge accessible to students and those who may
+        not be able to afford these books.
+      </p>
+    </section>
+
+    <section class="donation-section">
+
+      <div class="donation-panel">
+
+        <div class="eyebrow">Support book distribution</div>
+
+        <h2>Share the Gift of Knowledge</h2>
+
+        <p>
+          Join us in making the wisdom of the Bhagavad-gītā
+          accessible to more students. Every contribution,
+          however small, can help bring a meaningful book
+          into someone's life.
+        </p>
+
+        <div class="amount-grid">
+
+          <div class="amount-card">
+            <h3>₹50</h3>
+            <p>Contribute towards book distribution.</p>
+          </div>
+
+          <div class="amount-card">
+            <h3>₹100</h3>
+            <p>Help make spiritual knowledge accessible.</p>
+          </div>
+
+          <div class="amount-card">
+            <h3>₹250</h3>
+            <p>Support the distribution of a book.</p>
+          </div>
+
+        </div>
+
+        <div class="custom-donation">
+          <input
+            type="number"
+            id="donationAmount"
+            placeholder="Enter your contribution amount (₹)"
+            min="1"
+          >
+
+          <a href="#" class="button" id="donateButton">
+            Contribute Now ↗
+          </a>
+        </div>
+
+        <p>
+          Thank you for helping us share the gift of knowledge.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="message-section">
+
+      <div class="eyebrow">The power of giving</div>
+
+      <h2>Let Knowledge Reach Every Home.</h2>
+
+      <p>
+        Your support helps us take meaningful books beyond
+        bookshelves and into the hands of readers, students
+        and seekers. Together, we can make the gift of
+        knowledge accessible to more people.
+      </p>
+
+      <p>
+        <strong>
+          The Speaking Books
+        </strong>
+        <br>
+        Sword of Knowledge | Reviving Original Love
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 The Speaking Books.
+    All rights reserved.
+  </footer>
+
+  <script>
+    const donateButton = document.getElementById("donateButton");
+    const donationAmount = document.getElementById("donationAmount");
+
+    donateButton.addEventListener("click", function(event) {
+      event.preventDefault();
+
+      const amount = Number(donationAmount.value);
+
+      if (!amount || amount < 1) {
+        alert("Please enter a valid contribution amount.");
+        return;
+      }
+
+      const message = encodeURIComponent(
+        `Hare Krishna! I would like to contribute ₹${amount} towards Bhagavad-gītā book distribution. Please share the donation details with me.`
+      );
+
+      window.open(
+        `https://wa.me/7679051967?text=${message}`,
+        "_blank"
+      );
+    });
+  </script>
+
+</body>
+</html>
