@@ -17,7 +17,7 @@ const products = [
     images: [
       "assets/SBeng2.jpg",
       "assets/SBeng1.avif",
-      "assets/bhagavatam-inside.jpg"
+      "assets/SBPoster1.jpeg"
     ],
 
     publisher: "The Bhaktivedanta Book Trust",
