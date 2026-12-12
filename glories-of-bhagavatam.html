@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore the divine glories of Śrīmad-Bhāgavatam through its transcendental verses and teachings.">
+
+  <title>Glories of Śrīmad-Bhāgavatam | The Speaking Books</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f7f4ed;
+      --paper: #fffdf8;
+      --brown: #49372b;
+      --gold: #a98755;
+      --muted: #796d61;
+      --border: #e8dfd1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--brown);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+
+    header {
+      width: 100%;
+      min-height: 88px;
+      padding: 12px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--brown);
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+      max-width: 90px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--brown);
+    }
+
+    .brand-tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--brown);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* HERO */
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px 65px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .hero-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .hero-line {
+      width: 65px;
+      height: 2px;
+      background: var(--gold);
+      margin: 30px auto 0;
+    }
+
+    /* VERSE SECTIONS */
+
+    .glories-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 10px 6% 80px;
+    }
+
+    .glory-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+      margin-bottom: 90px;
+    }
+
+    /* Alternating layout */
+
+    .glory-section.reverse .glory-image {
+      order: 2;
+    }
+
+    .glory-section.reverse .glory-content {
+      order: 1;
+    }
+
+    .glory-image {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #eee6d9;
+      box-shadow: 0 12px 35px rgba(73, 55, 43, 0.09);
+    }
+
+    .glory-image img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .glory-image:hover img {
+      transform: scale(1.025);
+    }
+
+    .glory-content {
+      padding: 20px 0;
+    }
+
+    .section-number {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .glory-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .verse {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      line-height: 1.9;
+      color: var(--brown);
+      margin-bottom: 22px;
+      white-space: pre-line;
+    }
+
+    .translation-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .translation {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .reference {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 7px 15px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section-divider {
+      width: 55px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 90px;
+      opacity: 0.6;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--brown);
+      color: var(--cream);
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    footer h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      color: #d5c8b8;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #d5b98e;
+      text-decoration: none;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+      header {
+        padding: 12px 4%;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      .glory-section {
+        gap: 35px;
+      }
+
+      .glories-container {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 13px;
+        padding: 13px 12px 16px;
+      }
+
+      .logo {
+        justify-content: center;
+        gap: 9px;
+      }
+
+      .logo img {
+        height: 48px;
+        max-width: 70px;
+      }
+
+      .brand-name {
+        font-size: 20px;
+      }
+
+      .brand-tagline {
+        font-size: 7px;
+        letter-spacing: 0.7px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        gap: 12px 22px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 60px 22px 45px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .glories-container {
+        padding: 10px 20px 50px;
+      }
+
+      .glory-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-bottom: 55px;
+      }
+
+      /* Image first on mobile for every section */
+
+      .glory-section .glory-image,
+      .glory-section.reverse .glory-image {
+        order: 1;
+      }
+
+      .glory-section .glory-content,
+      .glory-section.reverse .glory-content {
+        order: 2;
+      }
+
+      .glory-image img {
+        aspect-ratio: 4 / 4.2;
+      }
+
+      .glory-content {
+        padding: 0 3px;
+      }
+
+      .glory-content h2 {
+        font-size: 27px;
+        margin-bottom: 17px;
+      }
+
+      .verse {
+        font-size: 17px;
+      }
+
+      .translation {
+        font-size: 14px;
+      }
+
+      .section-divider {
+        margin-bottom: 55px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .brand-tagline {
+        font-size: 6px;
+        letter-spacing: 0.5px;
+      }
+
+      nav {
+        gap: 10px 15px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <a href="index.html" class="logo">
+
+      <img src="logo.webp" alt="The Speaking Books Logo">
+
+      <div class="brand-text">
+        <span class="brand-name">The Speaking Books</span>
+        <span class="brand-tagline">SWORD OF KNOWLEDGE · REVIVING ORIGINAL LOVE</span>
+      </div>
+
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#shop">Shop Books</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+  </header>
+
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="hero-label">The Treasure of Vedic Wisdom</div>
+
+    <h1>Glories of Śrīmad-Bhāgavatam</h1>
+
+    <p>
+      Discover the unparalleled glories of Śrīmad-Bhāgavatam,
+      the spotless Purāṇa and the ripened fruit of the Vedic tree.
+      Explore its divine verses and transcendental teachings.
+    </p>
+
+    <div class="hero-line"></div>
+
+  </section>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="glories-container">
+
+
+    <!-- GLORY 1: IMAGE LEFT -->
+
+    <section class="glory-section">
+
+      <div class="glory-image">
+        <img src="assets/gl1.jpg"
+             alt="Glories of Śrīmad-Bhāgavatam">
+      </div>
+
+      <div class="glory-content">
+
+        <div class="section-number">Glory 01</div>
+
+        <h2>Add Your Verse Heading Here</h2>
+
+        <div class="verse">
+          Add the original Sanskrit verse here.
+          Add transliteration if required.
+        </div>
+
+        <div class="translation-label">Translation</div>
+
+        <p class="translation">
+          Add the English translation of the verse here.
+        </p>
+
+        <div class="reference">Add Verse Reference</div>
+
+      </div>
+
+    </section>
+
+
+    <div class="section-divider"></div>
+
+
+    <!-- GLORY 2: IMAGE RIGHT -->
+
+    <section class="glory-section reverse">
+
+      <div class="glory-image">
+        <img src="images/glory-2.jpg"
+             alt="Śrīmad-Bhāgavatam spiritual wisdom">
+      </div>
+
+      <div class="glory-content">
+
+        <div class="section-number">Glory 02</div>
+
+        <h2>Add Your Second Verse Heading</h2>
+
+        <div class="verse">
+          Add your second original Sanskrit verse here.
+          Add transliteration if required.
+        </div>
+
+        <div class="translation-label">Translation</div>
+
+        <p class="translation">
+          Add the English translation here.
+        </p>
+
+        <div class="reference">Add Verse Reference</div>
+
+      </div>
+
+    </section>
+
+
+    <div class="section-divider"></div>
+
+
+    <!-- GLORY 3: IMAGE LEFT -->
+
+    <section class="glory-section">
+
+      <div class="glory-image">
+        <img src="images/glory-3.jpg"
+             alt="Divine teachings of Śrīmad-Bhāgavatam">
+      </div>
+
+      <div class="glory-content">
+
+        <div class="section-number">Glory 03</div>
+
+        <h2>Add Your Third Verse Heading</h2>
+
+        <div class="verse">
+          Add your third original Sanskrit verse here.
+          Add transliteration if required.
+        </div>
+
+        <div class="translation-label">Translation</div>
+
+        <p class="translation">
+          Add the English translation here.
+        </p>
+
+        <div class="reference">Add Verse Reference</div>
+
+      </div>
+
+    </section>
+
+
+    <div class="section-divider"></div>
+
+
+    <!-- GLORY 4: IMAGE RIGHT -->
+
+    <section class="glory-section reverse">
+
+      <div class="glory-image">
+        <img src="images/glory-4.jpg"
+             alt="Śrīmad-Bhāgavatam">
+      </div>
+
+      <div class="glory-content">
+
+        <div class="section-number">Glory 04</div>
+
+        <h2>Add Your Fourth Verse Heading</h2>
+
+        <div class="verse">
+          Add your fourth original Sanskrit verse here.
+        </div>
+
+        <div class="translation-label">Translation</div>
+
+        <p class="translation">
+          Add the English translation here.
+        </p>
+
+        <div class="reference">Add Verse Reference</div>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>The Speaking Books</h3>
+
+    <p>SWORD OF KNOWLEDGE · REVIVING ORIGINAL LOVE</p>
+
+    <p style="margin-top: 12px;">
+      <a href="mailto:thespeakingbooks108@gmail.com">
+        thespeakingbooks108@gmail.com
+      </a>
+    </p>
+
+    <p style="margin-top: 15px;">
+      © 2026 The Speaking Books. All Rights Reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
