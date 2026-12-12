@@ -9,7 +9,6 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--paper:#f7f4ed;--cream:#fffdf8;--ink:#26251f;--muted:#777367;--gold:#8b6b3f;--line:#e7e0d3;--dark:#292820;--green:#53684e;--shadow:0 16px 42px rgba(46,39,26,.08)}
@@ -160,7 +159,7 @@
 
   <footer class="footer"><div class="footer-inner"><div><div class="footer-brand">The Speaking Books</div><p>Sword of Knowledge | Reviving Original Love.<br>Books for curious minds and thoughtful lives.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="#offers">Latest Offers</a><a href="#shop">Shop Books</a><a href="#our-story">Our Story</a></div></div><div><h4>Need help?</h4><div class="footer-links"><a href="#contact">Contact us</a><a href="#shop">Product availability</a><a href="#contact">Shipping enquiries</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> The Speaking Books. All rights reserved.</span><span>Made for readers, with care.</span></div></footer>
 
-  <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal"><button class="modal-close" id="cartClose" aria-label="Close cart">×</button><h2 id="cartTitle">Your book bag</h2><div id="cartContents"></div><div class="cart-total"><span>Order total</span><span id="cartTotal">₹0</span></div><form class="checkout-form" id="checkoutForm"><h3 style="font-family:'Playfair Display',serif;font-weight:500;margin:6px 0">Delivery details</h3><label>Full name<input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></label><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Phone number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" minlength="10" maxlength="10" required placeholder="10-digit mobile number"></label><label>Full delivery address<textarea name="address" autocomplete="street-address" required maxlength="300" placeholder="House number, street, area"></textarea></label><label>City<input name="city" autocomplete="address-level2" required placeholder="City"></label><label>State<input name="state" autocomplete="address-level1" required placeholder="State"></label><label>PIN code<input name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="6-digit PIN code"></label><button class="button" id="payNowButton" type="submit">Continue to secure payment ↗</button><p class="notice">You’ll be redirected to Cashfree’s secure payment page. Your order is confirmed only after Cashfree verifies the payment. Any configured delivery charge is included in the amount shown on Cashfree before you pay. We use your contact and address details to process your order and delivery.</p><p class="notice" id="checkoutStatus" role="status" aria-live="polite"></p></form></div></div>
+  <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal"><button class="modal-close" id="cartClose" aria-label="Close cart">×</button><h2 id="cartTitle">Your book bag</h2><div id="cartContents"></div><div class="cart-total"><span>Order total</span><span id="cartTotal">₹0</span></div><form class="checkout-form" id="checkoutForm"><h3 style="font-family:'Playfair Display',serif;font-weight:500;margin:6px 0">Delivery details</h3><label>Full name<input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></label><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Phone number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" minlength="10" maxlength="10" required placeholder="10-digit mobile number"></label><label>Full delivery address<textarea name="address" autocomplete="street-address" required maxlength="300" placeholder="House number, street, area"></textarea></label><label>City<input name="city" autocomplete="address-level2" required placeholder="City"></label><label>State<input name="state" autocomplete="address-level1" required placeholder="State"></label><label>PIN code<input name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="6-digit PIN code"></label><button class="button" id="payNowButton" type="submit">Continue to PayU securely ↗</button><p class="notice">You’ll be redirected to PayU’s secure payment page. Your order is confirmed only after the payment is verified. Any configured delivery charge is included in the amount shown before you pay. We use your contact and address details to process your order and delivery.</p><p class="notice" id="checkoutStatus" role="status" aria-live="polite"></p></form></div></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="products.js"></script>
   <script>
@@ -270,11 +269,19 @@
         });
         const result=await response.json();
         if(!response.ok)throw new Error(result.error||"Unable to create your order.");
-        if(typeof Cashfree!=="function")throw new Error("Cashfree checkout could not load. Please refresh and try again.");
-        document.getElementById("cartTotal").textContent=money(result.amount);
-        const cashfree=Cashfree({mode:result.mode});
-        await cashfree.checkout({paymentSessionId:result.payment_session_id,redirectTarget:"_self"});
-      }catch(err){status.textContent=err.message||"Something went wrong. Please try again.";button.disabled=false;button.textContent="Continue to secure payment ↗";}
+        if(!result.action || !result.fields)throw new Error("The secure payment session could not be created.");
+        const paymentForm=document.createElement("form");
+        paymentForm.method="POST";
+        paymentForm.action=result.action;
+        paymentForm.style.display="none";
+        Object.entries(result.fields).forEach(([name,value])=>{
+          const input=document.createElement("input");
+          input.type="hidden";input.name=name;input.value=String(value);
+          paymentForm.appendChild(input);
+        });
+        document.body.appendChild(paymentForm);
+        paymentForm.submit();
+      }catch(err){status.textContent=err.message||"Something went wrong. Please try again.";button.disabled=false;button.textContent="Continue to PayU securely ↗";}
     });
     async function handlePaymentReturn(){
       const params=new URLSearchParams(window.location.search);
@@ -283,14 +290,16 @@
       document.getElementById("cartModal").classList.add("open");
       document.getElementById("checkoutStatus").textContent="Verifying your payment securely…";
       try{
-        const response=await fetch(`${STORE_CONFIG.apiBase}/api/verify-payment?order_id=${encodeURIComponent(orderId)}`);
+        const response=await fetch(`${STORE_CONFIG.apiBase}/api/order-status?order_id=${encodeURIComponent(orderId)}`);
         const result=await response.json();
-        if(!response.ok)throw new Error(result.error||"We could not verify the payment yet.");
-        if(result.order.payment_status==="PAID"){
+        if(!response.ok)throw new Error(result.error||"We could not check the payment status yet.");
+        if(result.order.payment_status==="paid"){
           document.getElementById("checkoutStatus").textContent=`Payment successful! Your order ${orderId} is confirmed. Thank you for shopping with The Speaking Books.`;
           cart=[];renderCart();document.getElementById("checkoutForm").reset();
+        }else if(result.order.payment_status==="failed"){
+          document.getElementById("checkoutStatus").textContent=`Payment was not completed for order ${orderId}. You can try again or contact The Speaking Books.`;
         }else{
-          document.getElementById("checkoutStatus").textContent=`Your payment is not confirmed yet (current status: ${result.order.payment_status}). Please do not pay again immediately. Contact the store with order ID ${orderId} if the amount was debited.`;
+          document.getElementById("checkoutStatus").textContent=`Your payment is still being confirmed for order ${orderId}. Please do not pay again immediately. If your account was debited, contact the store with this order ID.`;
         }
       }catch(err){document.getElementById("checkoutStatus").textContent=`Payment verification is pending. Please contact the store with order ID ${orderId}. ${err.message||""}`;}
       history.replaceState({},document.title,window.location.pathname+window.location.hash);

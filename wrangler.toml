@@ -1,0 +1,6 @@
+name = "the-speaking-books-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-12"
+
+# Configure these values in Cloudflare Dashboard > Workers & Pages > your Worker > Settings > Variables and Secrets.
+# Keep PAYU_SALT and SUPABASE_SERVICE_ROLE_KEY as encrypted secrets.

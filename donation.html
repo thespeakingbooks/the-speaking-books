@@ -283,6 +283,10 @@
         font-size: 29px;
       }
     }
+    .donation-choice { cursor:pointer; font:inherit; color:inherit; width:100%; background:transparent; border:1px solid var(--line); }
+    .donation-choice.selected { border:2px solid var(--gold); background:#f7f1e5; }
+    #donationForm input { width:100%; padding:13px 14px; border:1px solid var(--line); background:#fff; font:inherit; }
+    #donationStatus { color:#8a3b2f; font-size:13px; }
   </style>
 </head>
 
@@ -347,37 +351,27 @@
           into someone's life.
         </p>
 
-        <div class="amount-grid">
-
-          <div class="amount-card">
-            <h3>₹50</h3>
-            <p>Contribute towards book distribution.</p>
-          </div>
-
-          <div class="amount-card">
-            <h3>₹100</h3>
-            <p>Help make spiritual knowledge accessible.</p>
-          </div>
-
-          <div class="amount-card">
-            <h3>₹250</h3>
-            <p>Support the distribution of a book.</p>
-          </div>
-
+        <div class="amount-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
+          <button type="button" class="amount-card donation-choice" data-donation="bhagavatam">
+            <h3>₹9,000</h3><p>Sponsor Śrīmad-Bhāgavatam</p>
+          </button>
+          <button type="button" class="amount-card donation-choice" data-donation="chaitanya">
+            <h3>₹3,000</h3><p>Sponsor Śrī Caitanya-caritāmṛta</p>
+          </button>
+          <button type="button" class="amount-card donation-choice" data-donation="gita">
+            <h3>₹300</h3><p>Sponsor Bhagavad-gītā</p>
+          </button>
         </div>
 
-        <div class="custom-donation">
-          <input
-            type="number"
-            id="donationAmount"
-            placeholder="Enter your contribution amount (₹)"
-            min="1"
-          >
-
-          <a href="#" class="button" id="donateButton">
-            Contribute Now ↗
-          </a>
-        </div>
+        <form id="donationForm" class="custom-donation" style="display:grid;gap:12px;max-width:520px;margin:24px auto;">
+          <p id="donationSelection" role="status">Choose a sponsorship above or enter any amount.</p>
+          <input type="number" id="donationAmount" placeholder="Enter any amount (₹)" min="1" max="1000000" step="1">
+          <input type="text" id="donorName" placeholder="Your full name" required maxlength="100">
+          <input type="email" id="donorEmail" placeholder="Email address" required maxlength="150">
+          <input type="tel" id="donorPhone" placeholder="Mobile number" required maxlength="20">
+          <button type="submit" class="button" id="donateButton">Continue to secure payment ↗</button>
+          <p id="donationStatus" role="status" aria-live="polite"></p>
+        </form>
 
         <p>
           Thank you for helping us share the gift of knowledge.
@@ -418,27 +412,77 @@
   </footer>
 
   <script>
-    const donateButton = document.getElementById("donateButton");
+    const API_BASE = "https://YOUR-WORKER.workers.dev";
+    const donationForm = document.getElementById("donationForm");
     const donationAmount = document.getElementById("donationAmount");
+    const donationStatus = document.getElementById("donationStatus");
+    const donationSelection = document.getElementById("donationSelection");
+    let selectedDonation = null;
 
-    donateButton.addEventListener("click", function(event) {
+    document.querySelectorAll(".donation-choice").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".donation-choice").forEach(item => item.classList.remove("selected"));
+        button.classList.add("selected");
+        selectedDonation = button.dataset.donation;
+        donationAmount.value = "";
+        donationSelection.textContent = `${button.querySelector("p").textContent} selected.`;
+      });
+    });
+    donationAmount.addEventListener("input", () => {
+      if (donationAmount.value) {
+        selectedDonation = null;
+        document.querySelectorAll(".donation-choice").forEach(item => item.classList.remove("selected"));
+        donationSelection.textContent = "Custom contribution selected.";
+      }
+    });
+
+    donationForm.addEventListener("submit", async event => {
       event.preventDefault();
-
-      const amount = Number(donationAmount.value);
-
-      if (!amount || amount < 1) {
-        alert("Please enter a valid contribution amount.");
+      const button = document.getElementById("donateButton");
+      if (!API_BASE || API_BASE.includes("YOUR-WORKER")) {
+        donationStatus.textContent = "Online payment is not configured yet. Please contact The Speaking Books.";
         return;
       }
-
-      const message = encodeURIComponent(
-        `Hare Krishna! I would like to contribute ₹${amount} towards Bhagavad-gītā book distribution. Please share the donation details with me.`
-      );
-
-      window.open(
-        `https://wa.me/7679051967?text=${message}`,
-        "_blank"
-      );
+      if (!selectedDonation && (!Number(donationAmount.value) || Number(donationAmount.value) < 1)) {
+        donationStatus.textContent = "Please select a sponsorship or enter a valid amount.";
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Preparing secure payment…";
+      donationStatus.textContent = "";
+      try {
+        const response = await fetch(`${API_BASE}/api/create-order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "donation",
+            donationId: selectedDonation,
+            amount: donationAmount.value,
+            customer: {
+              name: document.getElementById("donorName").value,
+              email: document.getElementById("donorEmail").value,
+              phone: document.getElementById("donorPhone").value
+            }
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not start payment.");
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = result.action;
+        form.style.display = "none";
+        Object.entries(result.fields).forEach(([name, value]) => {
+          const input = document.createElement("input");
+          input.type = "hidden"; input.name = name; input.value = String(value);
+          form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        form.submit();
+      } catch (error) {
+        donationStatus.textContent = error.message || "Something went wrong. Please try again.";
+        button.disabled = false;
+        button.textContent = "Continue to secure payment ↗";
+      }
     });
   </script>
 
