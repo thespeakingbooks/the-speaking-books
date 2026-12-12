@@ -1251,6 +1251,112 @@
       .bhagavatam-glories .glories-content p {
         font-size: 12px;
       }
+
+/* =====================================
+   RESPONSIVE SEARCH & FILTER SECTION
+===================================== */
+
+/* Desktop */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.searchbox {
+  flex: 2;
+  min-width: 220px;
+  width: auto;
+}
+
+.searchbox input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#categoryFilter,
+#sortFilter {
+  flex: 1;
+  min-width: 140px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .searchbox {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #categoryFilter,
+  #sortFilter {
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+
+  .searchbox {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .searchbox input {
+    width: 100%;
+    height: 44px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+
+  #categoryFilter,
+  #sortFilter {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 7px;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .toolbar {
+    gap: 6px;
+  }
+
+  .searchbox input {
+    font-size: 12px;
+  }
+
+  #categoryFilter,
+  #sortFilter {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+}
+
     }
   </style>
 
