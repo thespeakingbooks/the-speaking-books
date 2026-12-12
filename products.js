@@ -31,6 +31,7 @@ const products = [
       "Authentic translation and commentary",
       "A valuable addition to your spiritual library"
     ]
+  
   }
   ,
   { id: 2, title: "Śrīmad Bhagavad-gītā", author: "A conversation on life, duty and purpose", category: "wisdom", categoryLabel: "Wisdom & philosophy", price: 299, oldPrice: 400, badge: "Reader favourite", description: "Explore timeless questions about action, purpose, identity and inner clarity.", coverTitle: "BHAGAVAD\\n-GĪTĀ", color: "#394c43" },
