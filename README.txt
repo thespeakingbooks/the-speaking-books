@@ -77,12 +77,12 @@ GitHub, or any publicly accessible file.
 STEP 4 — UPDATE THE WEBSITE WORKER URL
 --------------------------------------
 In index.html, find:
-  apiBase: "https://YOUR-WORKER.workers.dev"
+  apiBase: "https://the-speaking-books-api.thespeakingbooks108.workers.dev"
 
 Replace it with your real Cloudflare Worker URL.
 
 In donation.html, find:
-  const API_BASE = "https://YOUR-WORKER.workers.dev";
+  const API_BASE = "https://the-speaking-books-api.thespeakingbooks108.workers.dev";
 
 Replace it with the same Worker URL.
 
