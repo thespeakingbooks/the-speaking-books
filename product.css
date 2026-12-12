@@ -545,13 +545,16 @@ button {
 
 @media(max-width:560px) {
 
-  .announcement {
-    font-size:9px;
-  }
+.announcement {
+  width: 100%;
+  box-sizing: border-box;
+}
 
-  .product-header {
-    padding:11px 15px;
-  }
+.product-header {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
 
   .brand img {
     width:42px;
@@ -604,4 +607,121 @@ button {
   .book-meta div {
     font-size:11px;
   }
+
+/* ===== MOBILE RESPONSIVENESS FIX ===== */
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 800px) {
+
+  .announcement {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .product-header {
+    width: 100%;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .details-container {
+    width: 100%;
+    padding: 24px 16px 55px;
+  }
+
+  .details-layout {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .gallery,
+  .book-details {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-image {
+    width: 100%;
+    height: min(400px, 100vw);
+  }
+
+  .main-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .thumbnail-list {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .book-details h1 {
+    font-size: clamp(28px, 7vw, 38px);
+    overflow-wrap: anywhere;
+  }
+
+  .purchase-actions {
+    width: 100%;
+  }
+
+  .purchase-actions .button {
+    width: 100%;
+  }
+
+  .book-meta div {
+    width: 100%;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .book-meta strong {
+    max-width: 65%;
+    overflow-wrap: anywhere;
+  }
+
+  .description-section {
+    width: 100%;
+    margin-top: 55px;
+  }
+
+  .image-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .brand strong {
+    font-size: 14px;
+  }
+
+  .back-link {
+    font-size: 10px;
+  }
+
+  .details-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+}
+
 }
