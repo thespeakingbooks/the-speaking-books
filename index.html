@@ -9,6 +9,7 @@
     content="Discover meaningful books at The Speaking Books — Sword of Knowledge | Reviving Original Love.">
   <title>The Speaking Books | Sword of Knowledge</title>
   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +18,17 @@
     rel="stylesheet">
 
   <style>
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.icon-btn i {
+  line-height: 1;
+}
     :root {
       --paper: #f7f4ed;
       --cream: #fffdf8;
@@ -1165,10 +1177,24 @@
         gap: 8px;
       }
 
+      
       .filter-select {
         flex: 1;
         min-width: 0;
+        width: 0;
+        font-size: 11px;
+        padding: 12px 5px;
+        text-overflow: ellipsis;
       }
+
+      #categoryFilter {
+        flex: 1.15;
+      }
+
+      #sortFilter {
+        flex: 1;
+      }
+
 
       .story-inner {
         grid-template-columns: 1fr;
@@ -1246,8 +1272,10 @@
       <div class="nav-actions">
         <button class="icon-btn search-shortcut" onclick="document.querySelector('#searchInput').focus()"
           aria-label="Search books">⌕</button>
-        <button class="icon-btn" id="cartOpen" aria-label="Open shopping cart">Bag <span class="cart-count"
-            id="cartCount">0</span></button>
+        <button class="icon-btn" id="cartOpen" aria-label="Open shopping cart" title="Shopping Cart">
+  <i class="fa-solid fa-bag-shopping"></i>
+  <span class="cart-count" id="cartCount">0</span>
+</button>
         <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
       </div>
     </nav>
@@ -1336,10 +1364,10 @@
         <div class="searchbox"><input id="searchInput" type="search" placeholder="Search books, authors, ideas…"
             aria-label="Search books"></div><select class="filter-select" id="categoryFilter"
           aria-label="Filter by category">
-          <option value="all">English</option>
-          <option value="wisdom">Wisdom & philosophy</option>
-          <option value="devotional">Devotional classics</option>
-          <option value="stories">Stories & biography</option>
+          <option value="all">All Lang</option>
+          <option value="eng">English</option>
+          <option value="hin">Hindi</option>
+          <option value="ben">Bengali</option>
         </select><select class="filter-select" id="sortFilter" aria-label="Sort books">
           <option value="featured">Featured</option>
           <option value="low">Price: low to high</option>
