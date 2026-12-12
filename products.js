@@ -125,6 +125,11 @@ const products = [
     "assets/saptarishi2.jpeg",
     "assets/sbcanto1.jpeg",
     "assets/krsna.jpeg",
+    "assets/bgeng1.jpeg",
+    "assets/nodeng1.jpeg",
+    "assets/tolceng1.jpeg",
+    "assets/ssr.jpeg",
+    "assets/josd.jpeg"
   ],
 
   publisher: "The Bhaktivedanta Book Trust",
